@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <title>திருவிளக்கு பூஜை பதிவு</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f5f5f5; padding:20px; }
+    .box { background:#fff; padding:20px; border-radius:10px; max-width:400px; margin:auto; box-shadow:0 0 10px #ccc; }
+    input, button { width:100%; padding:10px; margin:8px 0; border-radius:5px; border:1px solid #ccc; }
+    button { background:#28a745; color:#fff; border:none; cursor:pointer; }
+    button:hover { background:#218838; }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>திருவிளக்கு பூஜை ஆன்லைன் பதிவு</h2>
+
+    <div id="step1">
+      <label>மொபைல் எண்:</label>
+      <input type="text" id="mobile" placeholder="Enter mobile number">
+      <button onclick="sendOTP()">Send OTP</button>
+    </div>
+
+    <div id="step2" class="hidden">
+      <label>OTP:</label>
+      <input type="text" id="otp" placeholder="Enter OTP">
+      <button onclick="verifyOTP()">Verify OTP</button>
+    </div>
+
+    <div id="step3" class="hidden">
+      <label>பெயர்:</label>
+      <input type="text" id="name" placeholder="Enter your name">
+      <label>இடம்:</label>
+      <input type="text" id="place" placeholder="Enter your place">
+      <label>தேதி:</label>
+      <input type="date" id="date">
+      <label>விளக்குகள் (எண்ணிக்கை):</label>
+      <input type="number" id="lamps" placeholder="Number of lamps">
+      <button onclick="submitForm()">Submit</button>
+    </div>
+
+    <div id="success" class="hidden">
+      <h3 style="color:green;">✅ Registration Successful!</h3>
+      <p>உங்கள் பதிவு எண்: <span id="refid"></span></p>
+    </div>
+  </div>
+
+  <script>
+    let generatedOTP = null;
+
+    function sendOTP() {
+      let mobile = document.getElementById("mobile").value;
+      if(mobile.length < 10){ alert("சரியான மொபைல் எண் இடுங்கள்"); return; }
+      generatedOTP = Math.floor(100000 + Math.random() * 900000); // 6 digit
+      alert("உங்கள் OTP: " + generatedOTP + " (டெமோக்காக மட்டும்)");
+      document.getElementById("step1").classList.add("hidden");
+      document.getElementById("step2").classList.remove("hidden");
+    }
+
+    function verifyOTP() {
+      let otp = document.getElementById("otp").value;
+      if(otp == generatedOTP){
+        document.getElementById("step2").classList.add("hidden");
+        document.getElementById("step3").classList.remove("hidden");
+      } else {
+        alert("OTP தவறானது!");
+      }
+    }
+
+    function submitForm() {
+      let name = document.getElementById("name").value;
+      let place = document.getElementById("place").value;
+      let date = document.getElementById("date").value;
+      let lamps = document.getElementById("lamps").value;
+      if(name=="" || place=="" || date=="" || lamps==""){ 
+        alert("அனைத்தையும் பூர்த்தி செய்யவும்"); 
+        return; 
+      }
+      let ref = "TVP" + Date.now();
+      document.getElementById("step3").classList.add("hidden");
+      document.getElementById("success").classList.remove("hidden");
+      document.getElementById("refid").innerText = ref;
+    }
+  </script>
+</body>
+</html>
